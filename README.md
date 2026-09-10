@@ -78,7 +78,7 @@ and security awareness material for students and professionals.
     <img src="https://cdn.simpleicons.org/facebook/1877F2" alt="Facebook" width="44" height="44" style="margin:0 10px;" />
   </a>
   &nbsp;&nbsp;
-  <a href="https://api.whatsapp.com/send?phone=919559837166" target="_blank" rel="noreferrer">
+  <a href="https://api.whatsapp.com/send?phone=918726830392" target="_blank" rel="noreferrer">
     <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp" width="44" height="44" style="margin:0 10px;" />
   </a>
   &nbsp;&nbsp;
