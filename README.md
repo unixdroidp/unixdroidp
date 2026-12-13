@@ -24,10 +24,10 @@
 <div align="center">
 
 <a href="https://github.com/unixdroidp/CEH-Notes-Unixdroid"><img src="assets/card-ceh.svg" width="49%" alt="CEH v13 Notes: full CEH v13 study guide" /></a>
-&nbsp;<a href="https://github.com/unixdroidp/red-team"><img src="assets/card-redteam.svg" width="49%" alt="Red Team: tools, scripts and resources" /></a>
+&nbsp;<a href="https://github.com/unixdroidp/Python-Security-Toolkit"><img src="assets/card-pytoolkit.svg" width="49%" alt="Python Security Toolkit: readable recon and scanning tools" /></a>
 
-<a href="https://github.com/unixdroidp/Network-Scanning-Tools"><img src="assets/card-scanner.svg" width="49%" alt="Net Scanner: Python network utility GUI" /></a>
-&nbsp;<a href="https://github.com/unixdroidp/Modern-Password-Generator-Tool"><img src="assets/card-password.svg" width="49%" alt="PassGen: secure password generator" /></a>
+<a href="https://github.com/unixdroidp/SOC-Analyst-Toolkit"><img src="assets/card-soc.svg" width="49%" alt="SOC Analyst Toolkit: Splunk detections, Event IDs, ATT&CK, IR playbooks" /></a>
+&nbsp;<a href="https://github.com/unixdroidp/Linux-for-Hackers"><img src="assets/card-linux.svg" width="49%" alt="Linux for Hackers: reference, cheat sheets and bash scripts" /></a>
 
 </div>
 

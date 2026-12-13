@@ -63,15 +63,15 @@ CARDS = [
     {"file": "card-ceh", "kicker": "repo / CEH-Notes-Unixdroid", "name": "CEH v13 Notes", "motif": "notes",
      "desc": ["Complete CEH v13 study guide with", "modules, examples and hands-on labs."],
      "foot": "study guide  ·  ceh v13"},
-    {"file": "card-redteam", "kicker": "repo / red-team", "name": "Red Team", "motif": "target",
-     "desc": ["Red-team tools, scripts and", "resources for offensive security."],
-     "foot": "offensive security  ·  web"},
-    {"file": "card-scanner", "kicker": "repo / Network-Scanning-Tools", "name": "Net Scanner", "motif": "radar",
-     "desc": ["Python GUI for port checks, ping,", "DNS, traceroute and firewall status."],
+    {"file": "card-pytoolkit", "kicker": "repo / Python-Security-Toolkit", "name": "Py Toolkit", "motif": "radar",
+     "desc": ["Readable Python tools: port scanner,", "banner grabber, recon and crypto."],
      "foot": "python  ·  mit license"},
-    {"file": "card-password", "kicker": "repo / Modern-Password-Generator-Tool", "name": "PassGen", "motif": "password",
-     "desc": ["Secure password generator with a", "live strength meter and Tkinter GUI."],
-     "foot": "python  ·  mit license"},
+    {"file": "card-soc", "kicker": "repo / SOC-Analyst-Toolkit", "name": "SOC Toolkit", "motif": "target",
+     "desc": ["Splunk detections, Windows Event IDs,", "MITRE ATT&CK and IR playbooks."],
+     "foot": "blue team  ·  detection"},
+    {"file": "card-linux", "kicker": "repo / Linux-for-Hackers", "name": "Linux Kit", "motif": "terminal",
+     "desc": ["Linux & Kali reference, cheat sheets", "and handy read-only bash scripts."],
+     "foot": "linux  ·  bash  ·  mit"},
 ]
 
 TOOLS = [  # (file, name, icon, what I use it for)
@@ -569,6 +569,28 @@ def motif(s, kind, cx, cy):
         s.add(f'<rect x="{x0:.1f}" y="{y0 + 56}" width="{tot}" height="8" rx="4" fill="{RED}" class="mt"/>')
         s.text(MONO, "strength", x0, y0 + 88, 12, fill=MUTE)
         s.text(MONOB, "STRONG", x0 + tot, y0 + 88, 12, fill=RED, anchor="end")
+    elif kind == "terminal":
+        tw, th = 180, 128
+        x0, y0 = cx - tw / 2, cy - th / 2
+        s.add(f'<rect x="{x0:.0f}" y="{y0:.0f}" width="{tw}" height="{th}" rx="10" fill="{PANEL2}" stroke="{LINE2}" stroke-width="1.5"/>')
+        s.add(f'<path d="M{x0:.0f} {y0 + 26:.0f}h{tw}" stroke="{LINE2}" stroke-width="1.5"/>')
+        for d, col in enumerate((RED, MUTE, MUTE)):
+            s.add(f'<circle cx="{x0 + 16 + d * 14:.0f}" cy="{y0 + 13:.0f}" r="4" fill="{col}"/>')
+        lines = [("$ ", "whoami", GREEN, WHITE), ("$ ", "ls ~/kali", GREEN, WHITE),
+                 ("", "exploits  tools", RED, None), ("$ ", "sudo -l", GREEN, WHITE)]
+        ly = y0 + 48
+        for k, (p, t, pc, tc) in enumerate(lines):
+            lx = x0 + 14
+            if p:
+                w = s.text(MONO, p, lx, ly, 13, fill=pc, cls=f"tm{k}")
+                s.text(MONOB, t, lx + w, ly, 13, fill=tc, cls=f"tm{k}")
+            else:
+                s.text(MONOB, t, lx, ly, 13, fill=pc, cls=f"tm{k}")
+            pr = 10 + k * 20
+            s.style(f"@keyframes tm{k}{{0%,{pr}%{{opacity:0}}{pr + 2}%,92%{{opacity:1}}96%,100%{{opacity:0}}}}.tm{k}{{animation:tm{k} 5s steps(1,end) infinite both}}")
+            ly += 22
+        s.style("@keyframes tcur{0%,49%{opacity:1}50%,100%{opacity:0}}.tcur{animation:tcur 1s steps(1,end) infinite}")
+        s.add(f'<rect x="{x0 + 14:.0f}" y="{ly - 12:.0f}" width="8" height="14" fill="{RED}" class="tcur"/>')
 
 
 # ------------------------------------------------------------------ arsenal tiles
